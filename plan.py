@@ -33,6 +33,7 @@ label = ctk.CTklabel(app, text=n)
 
 median_speed = ctk.CTklabel(app, text="median speed of cars")
 label2 = ctk.CTklabel(app, text=f"{x} km/h")
+median_speed.grid(row=2, column=0, padx=10, pady=10)
 
 
 number_of_ships = ctk.CTklabel(app, text="number of ships per day")
