@@ -1,4 +1,4 @@
-# import all of our stuff (libraries, modules, etc.)
+# import all of our stuff (libraries, modules, etc.) 
 import requests
 import time
 import customtkinter as ctk
@@ -23,8 +23,11 @@ M= random.randint(0, 30)  # random number for median sizes of ships
 # labels and GUI elements for the windmill data
 open_close = ctk.CTklabel(app, text="open/close")
 button = ctk.CTkButton(app, text="open bridge", command=lambda)
+button.grid(row=1, column=1, padx=10, pady=10)
 button2 = ctk.CTkButton(app, text="close bridge", command=lambda)
+button2.grid(row=3, column=3, padx=10, pady=10)
 slider = ctk.CTkSlider(app, from_=0, to=90, number_of_steps=90, command=lambda)
+slider.pack(pady=10)
 
 
 number_of_cars = ctk.CTklabel(app, text="number of cars per 5 minute")
