@@ -10,7 +10,7 @@ SERVER = "http://10.135.4.13:5000"
 
 # create the GUI
 app = ctk.CTk()
-app.title("Bridge Controler")
+app.title("Bridge Controller")
 
 
 
