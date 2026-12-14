@@ -6,7 +6,7 @@ import random
 
 # list our server address and port number
 # this is where our server will be running
-SERVER = "http://10.135.4.13:5000"
+SERVER = "http://10.135.3.166:5000"
 
 # create the GUI
 app = ctk.CTk()
@@ -17,9 +17,9 @@ app.title("Bridge Controller")
 n= random.randint(0, 100)  # random number of cars per 5 minute
 x= random.randint(0, 100)  # random number for median speed of cars
 y= random.randint(0, 30)  # random number for number of ships per day
-s= random.randint(0, 30)  # random number for median sizes of ships
-L= random.randint(0, 30)  # random number for median sizes of ships
-M= random.randint(0, 30)  # random number for median sizes of ships
+s= random.randint(0, 10)  # random number for median sizes of ships
+L= random.randint(0, 10)  # random number for median sizes of ships
+M= random.randint(0, 10)  # random number for median sizes of ships
 # labels and GUI elements for the windmill data
 open_close = ctk.CTklabel(app, text="open/close")
 button = ctk.CTkButton(app, text="open bridge", command=lambda)
