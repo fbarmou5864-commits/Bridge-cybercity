@@ -1,7 +1,7 @@
 # import all of our stuff (libraries, modules, etc.) 
 import requests
 
-SERVER = "http://10.135.3.166:5000/post"
+SERVER = "http://10.135.3.160:5550/post"
 
 payload = {"name": "bridge",
             "open/close": "open",

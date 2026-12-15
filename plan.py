@@ -6,7 +6,7 @@ import random
 
 # list our server address and port number
 # this is where our server will be running
-SERVER = "http://10.135.3.166:5000/post"
+SERVER = "http://10.135.3.160:5550/post"
 
 # create the GUI
 app = ctk.CTk()
@@ -51,26 +51,41 @@ y= random.randint(0, 30)  # random number for number of ships per day
 s= random.randint(0, 10)  # random number for median sizes of ships
 l= random.randint(0, 10)  # random number for median sizes of ships
 m= random.randint(0, 10)  # random number for median sizes of ships
+b = "Open"
 
+def open_bridge():
+    global b
+    b = "Open"
+    payload_function()
 
+def close_bridge():
+    global b
+    b = "Closed"
+    payload_function()
 
+def checkbox_event():
+    print("checkbox toggled, current value:", check_var.get())
+
+def checkbox_event2():
+    print("checkbox toggled, current value:", check_var2.get())
 
 
 
 def payload_function():
     # =============PAYLOAD ==============
+    
 
-    payload = {"name": "bridge",  
-                "open/close": open_close,
-                "angle of opening the bridge": slider,
-                "number of cars per 5 minute": number_of_cars,
-                "median speed of cars": median_speed,
-                "number of ships per day": number_of_ships,
-                "median sizes of ships": 55
+    payload = {" name": "bridge",  
+                " open/close": b,
+                " angle of opening the bridge": f"{change_angle(slider.get())}°",
+                " number of cars per 5 minute": n,
+                " median speed of cars": f"{x} km/h",
+                " number of ships per day": y,
+                " median sizes of ships": 55
                 }
 
     # post to the server (the payload)
-    #requests.post(SERVER, data=payload)
+    requests.post(SERVER, data=payload)
 
     # confirm that it worked
     print("Data sent to server: \n\n", payload)
@@ -80,8 +95,10 @@ def payload_function():
 
 # labels and GUI elements for the windmill data
 open_close = ctk.CTkLabel(app, text="open/close")
-button = ctk.CTkButton(app, text="open bridge", command=payload_function)
-button2 = ctk.CTkButton(app, text="close bridge", command=lambda: None)
+check_var = ctk.StringVar(value="on")
+checkbox = ctk.CTkCheckBox(app, text="Open Bridge", command=checkbox_event, variable=check_var, onvalue="on", offvalue="off")
+check_var2 = ctk.StringVar(value="on")
+checkbox2 = ctk.CTkCheckBox(app, text="Close Bridge", command=checkbox_event2, variable=check_var2, onvalue="on", offvalue="off")
 slider = ctk.CTkSlider(app, from_=0, to=90, number_of_steps=90, command=change_angle)
 number_of_cars = ctk.CTkLabel(app, text="number of cars per 5 minute")
 label = ctk.CTkLabel(app, text=n)
@@ -95,14 +112,14 @@ sizes_medium = ctk.CTkLabel(app, text="median sizes of ships")
 label5 = ctk.CTkLabel(app, text= m)
 sizes_small = ctk.CTkLabel(app, text="median sizes of ships")
 label6 = ctk.CTkLabel(app, text= s)
-slider_label = ctk.CTkLabel(app, text="Angle of opening the bridge: 0 degrees")
+slider_label = ctk.CTkLabel(app, text="Angle of opening the bridge: 0°")
 
 
 
 # place elements on the grid
 open_close.grid(row=0, column=0, padx=10, pady=10)
-button.grid(row=1, column=1, padx=10, pady=10)
-button2.grid(row=3, column=3, padx=10, pady=10)
+checkbox.grid(row=1, column=1, padx=10, pady=10)
+checkbox2.grid(row=3, column=3, padx=10, pady=10)
 slider.grid(row=4, column=2, columnspan=2, padx=10, pady=10)
 median_speed.grid(row=2, column=0, padx=10, pady=10)
 label2.grid(row=2, column=1, padx=10, pady=10)
@@ -119,7 +136,8 @@ slider_label.grid(row=7, column=0, columnspan=2, padx=10, pady=10)
     
           
 # button to send the payload to the server
-
+button = ctk.CTkButton(app, text="Send Payload", command=payload_function)
+button.grid(row=8, column=0, columnspan=2, padx=10, pady=10)
 
 # mainloop()
 app.mainloop()
